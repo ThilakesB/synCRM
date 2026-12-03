@@ -1,0 +1,432 @@
+/* ==========================================================
+   Usertabel.css
+   Component-specific styles for the Users table page.
+   Relies on the CSS variables defined in styles/theme.css
+   (--ink, --border, --text-primary, etc.) — import theme.css
+   before this file, or globally in App.jsx.
+========================================================== */
+
+.ut-page {
+  background: var(--surface-muted);
+  padding: 24px;
+  min-height: 100%;
+}
+
+.ut-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ---- header ---- */
+.ut-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ut-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ut-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+.ut-invite-btn {
+  border: none;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ---- controls row ---- */
+.ut-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ut-search {
+  flex: 1 1 220px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--text-input);
+}
+
+.ut-role-group {
+  display: flex;
+  gap: 6px;
+}
+
+.ut-role-btn {
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ---- table shell ---- */
+.ut-table-card {
+  overflow: hidden;
+}
+
+.ut-table-scroll {
+  overflow-x: auto;
+}
+
+.ut-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.ut-table thead tr {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+/* ---- sortable header cells ---- */
+.ut-th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ut-th.active {
+  color: var(--text-primary);
+}
+
+.ut-th-arrow {
+  margin-left: 4px;
+  opacity: 0.25;
+}
+
+.ut-th-arrow.active {
+  opacity: 1;
+}
+
+.ut-th-spacer {
+  padding: 10px 16px;
+}
+
+/* ---- body rows ---- */
+.ut-row {
+  border-bottom: 1px solid var(--border);
+}
+
+.ut-row:last-child {
+  border-bottom: none;
+}
+
+.ut-cell {
+  padding: 12px 16px;
+}
+
+.ut-cell-right {
+  padding: 12px 16px;
+  text-align: right;
+}
+
+.ut-cell-muted {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---- name/avatar cell ---- */
+.ut-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ut-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ut-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ut-email {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ---- role pill ---- */
+.ut-role-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* ---- status dot ---- */
+.ut-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.ut-status-dot.active {
+  background: var(--ink);
+}
+
+.ut-status-dot.invited {
+  background: var(--border-strong);
+}
+
+.ut-status-dot.suspended {
+  background: var(--danger);
+}
+
+/* ---- row actions ---- */
+.ut-row-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.ut-manage-btn {
+  border: none;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+/* ---- empty state ---- */
+.ut-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================
+   Form drawer — add / edit / view
+========================================================== */
+
+.ut-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  z-index: 210;
+  animation: utFadeIn 0.18s ease both;
+}
+
+@keyframes utFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ut-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  box-shadow: -12px 0 40px -12px rgba(0, 0, 0, 0.35);
+  z-index: 211;
+  display: flex;
+  flex-direction: column;
+  animation: utSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes utSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.ut-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ut-drawer-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ut-drawer-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 2px 0 0;
+}
+
+.ut-drawer-close {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ut-drawer-close:hover {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.ut-drawer-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ut-drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ut-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ut-field-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ut-form-input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--text-input);
+  font-family: inherit;
+}
+
+select.ut-form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236B6B6B'><path fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z' clip-rule='evenodd'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+.ut-field-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.ut-cancel-btn {
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ut-save-btn {
+  border: none;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ---- view mode ---- */
+.ut-view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ut-view-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ut-view-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ut-view-email {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ut-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ut-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ut-detail-row:last-child {
+  border-bottom: none;
+}
+
+.ut-detail-label {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ut-detail-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
